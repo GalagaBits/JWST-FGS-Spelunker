@@ -1795,7 +1795,7 @@ class load:
 
             This function returns a matplotlib ``axes`` object of the guidestar plot. Additionally, the function outputs guidestar track plot.
         '''
-        filted_properties = self.object_properties[self.object_properties['ra'].astype(bool)]
+        filted_properties = self.object_properties[pd.to_numeric(self.object_properties['ra'], errors='coerce').notna()]
 
         coords = SkyCoord(filted_properties['ra'], filted_properties['dec'], unit='deg')
         target = SkyCoord(np.mean(coords.ra),np.mean(coords.dec),unit='deg')
