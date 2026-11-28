@@ -9,6 +9,7 @@ and this project adheres to [Semantic Versioning](http://semver.org/).
 ## [1.2.1] - 2026-08-26
 
 - Addressed issue #53 which caused `gauss2d_fit` to return an all-NaN table after the changes in #52.
+- Fixed guidestar plot errors
 
 ## [1.2.0] - 2026-03-02
 
