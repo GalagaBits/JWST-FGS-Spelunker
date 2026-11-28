@@ -9,9 +9,9 @@ jobs:
   test:
     name: general_test
     runs-on: ubuntu-latest
-    env:
-        OS: 'ubuntu-latest'
-        PYTHON: '3.10'
+    # env:
+    #     OS: 'ubuntu-latest'
+    #     PYTHON: '3.10'
     steps:
       - name: Checkout
         uses: actions/checkout@v4
