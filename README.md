@@ -4,7 +4,7 @@
 
 -------------------------------------------------------------------------------------
 
-**Authors:** Derod Deal (dealderod@ufl.edu), Néstor Espinoza (nespinoza@stsci.edu)
+**Authors:** Derod Deal (dealderod@gmail.com), Néstor Espinoza (nespinoza@stsci.edu)
 
 `spelunker` is a package that assists on studying JWST FGS/NIRISS guidestar data. Check out our [readthedocs](https://jwst-fgs-spelunker.readthedocs.io) for detailed documentation. 
 
