@@ -1,4 +1,4 @@
-name: Spelunker Tests
+name: Spelunker Tests 
 
 on:
   push:
