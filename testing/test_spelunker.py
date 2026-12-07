@@ -9,6 +9,6 @@ def test_load_download(tmp_path, monkeypatch):
     frames = np.asarray(spk.fg_array)
     
     assert len(frames) > 0
-    assert frames[1:] == (8, 8) # 8 by 8 pixels
+    assert frames.shape[1:] == (8, 8) # 8 by 8 pixels
     assert len(spk.fg_flux) == len(frames)
     assert len(spk.fg_time) == len(frames)
