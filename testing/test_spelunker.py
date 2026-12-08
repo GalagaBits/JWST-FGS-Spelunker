@@ -3,10 +3,14 @@ import spelunker
 import numpy as np
 import pandas as pd
 
+@pytest.fixture(scope="modules")
+def spk():
+    print("Loading PID 1534")
+    return spelunker.load(pid=1534)
+        
+
 @pytest.mark.network
-def test_load_download(tmp_path, monkeypatch):
-    monkeypatch.chdir(tmp_path)
-    spk = spelunker.load(pid=1534)
+def test_load_download(spk):
 
     frames = np.asarray(spk.fg_array)
     
