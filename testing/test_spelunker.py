@@ -6,7 +6,7 @@ import pandas as pd
 @pytest.fixture(scope="module")
 def spk():
     print("Loading PID 1534")
-    return spelunker.load(pid=1534)
+    return spelunker.load(pid=1534, vis=1, obs_num=1)
         
 
 @pytest.mark.network
@@ -23,7 +23,7 @@ def test_load_download(spk):
 # Regression test
 @pytest.mark.network
 def test_gauss2d(spk):
-    df = pd.read_csv('testing/gaussfit_results_1534.csv')
+    df = pd.read_csv('testing/gaussfit_results_1534_11.csv')
     gauss_ref = df.to_numpy()
 
     spk.gauss2d_fit()
