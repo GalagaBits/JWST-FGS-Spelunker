@@ -6,7 +6,7 @@ import pandas as pd
 @pytest.fixture(scope="module")
 def spk():
     print("Loading PID 1534")
-    return spelunker.load(pid=1534, vis=1, obs_num=1)
+    return spelunker.load(pid=1534, visit=1, obs_num=1)
         
 
 @pytest.mark.network
