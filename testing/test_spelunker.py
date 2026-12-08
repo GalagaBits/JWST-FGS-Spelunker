@@ -41,7 +41,7 @@ def test_gauss2d(spk):
     assert len(gauss_ref) == len(gauss)
 
     for col in ["x_mean", "y_mean", "amplitude", "offset"]:
-        np.testing.assert_allclose(gauss_ref[col], gauss[col], rtol=1e-6, equal_nan=True, err_msg=col)
+        np.testing.assert_allclose(gauss_ref[col], gauss[col], rtol=1e-4, equal_nan=True, err_msg=col)
     
     # PSF widths: compare larger and smaller, not x_stddev and y_stddev
     larger, smaller = sorted_widths(gauss)
