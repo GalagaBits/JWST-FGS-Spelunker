@@ -3,7 +3,7 @@ import spelunker
 import numpy as np
 import pandas as pd
 
-@pytest.fixture(scope="modules")
+@pytest.fixture(scope="module")
 def spk():
     print("Loading PID 1534")
     return spelunker.load(pid=1534)
