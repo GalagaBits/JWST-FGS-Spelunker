@@ -1,10 +1,12 @@
 import pytest
 import spelunker
 import numpy as np
+import pandas as pd
 
+@pytest.mark.network
 def test_load_download(tmp_path, monkeypatch):
     monkeypatch.chdir(tmp_path)
-    spk = spelunker.load(pid=1534, obs_num='1', visit='1')
+    spk = spelunker.load(pid=1534)
 
     frames = np.asarray(spk.fg_array)
     
@@ -12,3 +14,16 @@ def test_load_download(tmp_path, monkeypatch):
     assert frames.shape[1:] == (8, 8) # 8 by 8 pixels
     assert len(spk.fg_flux) == len(frames)
     assert len(spk.fg_time) == len(frames)
+
+
+# Regression test
+def test_gauss2d():
+    df = pd.read_csv('testing/gaussfit_results_1534.csv')
+    gauss_ref = df.to_numpy()
+
+    spk.gauss2d_fit()
+
+    spk.gaussfit_results()
+    gauss = spk.gaussfit_results.to_pandas().to_numpy()
+
+    np.testing.assert_allclose(gauss_ref, gauss, rtol=1e-6, equal_nan=True)
