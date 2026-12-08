@@ -56,7 +56,7 @@ def test_gauss2d(spk):
 def test_quick2d(spk):
     quick_ref = pd.read_csv('testing/quickfit_results_1534_11.csv')
 
-    spk.quick2d_fit()
+    spk.quick_fit()
     quick = spk.quickfit_results.to_pandas()
 
     assert len(quick_ref) == len(quick)
@@ -67,7 +67,7 @@ def test_quick2d(spk):
 @pytest.mark.network
 def test_compare_fitting_shapes(spk):
     quick_table = pd.read_csv('testing/quickfit_results_1534_11.csv')
-    gauss_table = pd.read_csv('testing/quickfit_results_1534_11.csv')
+    gauss_table = pd.read_csv('testing/gaussfit_results_1534_11.csv')
 
     n_frames = len(spk.fg_array)
     assert len(quick_table) == n_frames
