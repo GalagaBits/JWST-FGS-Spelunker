@@ -21,7 +21,8 @@ def test_load_download(spk):
 
 
 # Regression test
-def test_gauss2d():
+@pytest.mark.network
+def test_gauss2d(spk):
     df = pd.read_csv('testing/gaussfit_results_1534.csv')
     gauss_ref = df.to_numpy()
 
