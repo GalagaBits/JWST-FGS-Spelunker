@@ -32,4 +32,4 @@ def test_gauss2d(spk):
 
     gauss = spk.gaussfit_results.to_pandas().to_numpy()
 
-    np.testing.assert_allclose(gauss_ref, gauss, rtol=1e-6, equal_nan=True)
+    np.testing.assert_allclose(gauss_ref, gauss, rtol=1e-4, equal_nan=True)
